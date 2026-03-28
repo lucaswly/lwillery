@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lucas Willery — Creative Technologist. UX Design & Brand Strategy with a craft-code edge.">
+  <title>Lucas Willery</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <span class="wordmark">Lucas Willery</span>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="hero">
+
+      <!-- Les 6 cartes projet — toutes positionnées au centre via CSS,
+           GSAP gère le centrage précis et toute l'animation -->
+      <div class="hero__cards">
+        <div class="hero__card hero__card--1" data-project="01"></div>
+        <div class="hero__card hero__card--2" data-project="02"></div>
+        <div class="hero__card hero__card--3" data-project="03"></div>
+        <div class="hero__card hero__card--4" data-project="04"></div>
+        <div class="hero__card hero__card--5" data-project="05"></div>
+        <div class="hero__card hero__card--6" data-project="06"></div>
+      </div>
+
+      <!-- Copy — caché au départ, révélé pendant la Phase 2 -->
+      <div class="hero__copy">
+        <h1 class="hero__title">Lucas<br>Willery</h1>
+        <p class="hero__role">Creative Technologist</p>
+      </div>
+
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Lucas Willery</p>
+  </footer>
+
+  <!-- GSAP core + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

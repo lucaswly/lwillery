@@ -1,0 +1,146 @@
+/* ============================================
+   lwillery.com — main stylesheet
+   ============================================ */
+
+/* --- Reset & base --- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: sans-serif;
+  background: #fff;
+  color: #111;
+  line-height: 1.5;
+}
+
+/* --- Layout --- */
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* --- Navigation --- */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* --- Sections --- */
+
+section {
+  padding-block: 6rem;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+
+/* Le header est max-width 1200px, mais la hero doit couvrir
+   tout le viewport — on la sort du flux normal du main */
+#hero {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(-50vw + 50%); /* annule le padding-inline du main */
+  height: 100vh;
+  overflow: hidden;
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Cards container ---
+   Couvre toute la hero, les cartes sont positionnées en absolu à l'intérieur.
+   pointer-events: none pour que les cartes ne bloquent pas la nav. */
+.hero__cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* --- Carte individuelle ---
+   left: 50% / top: 50% place l'angle supérieur-gauche de la carte
+   au centre du viewport. GSAP prend le relais avec xPercent/yPercent
+   pour centrer la carte sur ce point. */
+.hero__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250px;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+/* Label placeholder en bas à gauche de chaque carte */
+.hero__card::after {
+  content: attr(data-project);
+  position: absolute;
+  bottom: 0.875rem;
+  left: 0.875rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: rgba(0, 0, 0, 0.28);
+}
+
+/* Teintes neutres chaudes pour différencier les placeholders */
+.hero__card--1 { background: #cac4be; }
+.hero__card--2 { background: #b9b4ae; }
+.hero__card--3 { background: #d1ccc6; }
+.hero__card--4 { background: #c0bbb5; }
+.hero__card--5 { background: #c7c2bc; }
+.hero__card--6 { background: #aba6a1; }
+
+/* --- Copy ---
+   z-index: 10 pour passer au-dessus des cartes.
+   opacity: 0 au départ — GSAP le révèle pendant la Phase 2. */
+.hero__copy {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  opacity: 0;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.hero__role {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
